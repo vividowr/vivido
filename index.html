@@ -198,7 +198,7 @@ var u=c.toDataURL('image/png');
 try{c.toBlob(function(b){var f=b&&new File([b],'mi-vivido.png',{type:'image/png'});if(f&&navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f]}).catch(function(e){if(!e||e.name!=='AbortError')showOv(u)})}else showOv(u)},'image/png')}catch(e){showOv(u)}}
 var S0=null,demo=false;
 function mkDemo(){var c=[['🚿','Duchas',212],['🍔','Hamburguesas',61],['🍺','Cervezas',87],['🏃','Clases saltadas',43,'d3'],['🎉','Fiestas',29],['💋','Besos',7,'beso'],['🍿','Pelis',34,'peli']],H=[8,21,22,14,23,22,20],o=[];
-c.forEach(function(x,j){var L=[];for(var i=0;i<x[2];i++)L.push(new Date(Y,(i*5+j)%12,1+(i*7+j)%27,H[j]+(i%3===0?1:0),(i*13)%60).getTime());o.push({id:x[3]||'x'+j,e:x[0],n:x[1],l:DEF[j].l,col:COL[j%6],base:0,log:L})});return{cats:o}}
+c.forEach(function(x,j){var L=[];for(var i=0;i<x[2];i++)L.push(new Date(Y,(i*5+j)%12,1+(i*7+j)%27,H[j]+(i%3===0?1:0),(i*13)%60).getTime());o.push({id:x[3]||'x'+j,e:x[0],n:x[1],l:(DEF[j]||DEF[0]).l,col:COL[j%6],base:0,log:L})});return{cats:o}}
 function openDemo(){S0=S;S=mkDemo();demo=true;openStory(-1)}
 function closeW(){document.getElementById('w').classList.remove('on');if(S0){S=S0;S0=null;demo=false;render()}}
 function openStory(m){var a=S.cats.filter(function(k){return cnt(k,m)>0}).sort(function(x,y){return cnt(y,m)-cnt(x,m)}),tot=total(m);sl=[];ix=0;
