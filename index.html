@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Vivido · tu año en contadores</title>
+<meta name="theme-color" content="#0e0b1a">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Rubik:wght@400;600;800&display=swap" rel="stylesheet">
 <meta name="claude:search" content="Aplicación web para contar cosas de tu año con un toque (duchas, hamburguesas, cervezas, clases saltadas, fiestas) y ver tu año como una serie, con un episodio por mes y una temporada anual en tarjetas verticales de colores. Pensada para jóvenes y adolescentes. Estilo oscuro con colores neón vivos.">
 <style>
 :root{--bg:#0e0b1a;--ink:#fff;--mut:#a79fc4;--card:#1b1630;--c1:#ff3d81;--c2:#ffd23f;--c3:#3ddc97;--c4:#4cc9f0;--c5:#a259ff;--c6:#ff7a30;
@@ -111,6 +113,55 @@ h1 span{color:var(--c2)}
 .hl div{display:flex;justify-content:space-between;align-items:center;background:var(--bg);padding:8px 12px;border-radius:12px}
 .hl button{border:0;background:#3a3260;color:#fff;border-radius:10px;height:34px;padding:0 12px}
 .dm{position:absolute;top:calc(34px + env(safe-area-inset-top,0px));left:22px;display:none;font-size:.75rem;font-weight:800;letter-spacing:.5px;text-transform:uppercase;background:rgba(255,255,255,.18);padding:5px 10px;border-radius:999px;z-index:2}
+.tst{margin:0 14px 14px;max-width:532px;background:#2b1f12;border:1px dashed var(--c6);border-radius:14px;padding:10px 12px;color:#ffd9b8;font-size:.85rem}.tst div{display:flex;gap:8px;margin-top:8px}.tst button{flex:1;border:0;border-radius:10px;height:40px;font:inherit;font-weight:700;background:var(--c6);color:#140f26}
+
+body{font-family:"Rubik","Trebuchet MS",system-ui,sans-serif;background:radial-gradient(60% 40% at 100% 0%,rgba(255,61,129,.22),transparent 70%),radial-gradient(50% 35% at 0% 32%,rgba(76,201,240,.16),transparent 70%),radial-gradient(60% 40% at 80% 100%,rgba(162,89,255,.2),transparent 70%),var(--bg);background-attachment:fixed}
+h1{font-size:2.9rem;letter-spacing:-1px}
+h1 span{display:inline-block;transform:rotate(-5deg);background:var(--c2);color:#140f26;padding:2px 10px;border-radius:12px;font-size:1.5rem;vertical-align:middle;margin-left:6px}
+.sub{font-weight:600;color:#cfc8ea}
+.cds{flex-direction:row;overflow-x:auto;max-width:none}.cds div{white-space:nowrap;border-radius:999px}
+.cat{transform:rotate(var(--r,0deg));overflow:hidden;border:2px solid rgba(255,255,255,.2);box-shadow:0 6px 0 rgba(0,0,0,.35),0 14px 28px rgba(0,0,0,.3)}
+.cat::after{content:attr(data-e);position:absolute;right:-6px;bottom:-12px;font-size:5.5rem;opacity:.17;transform:rotate(-14deg);pointer-events:none}
+.cat.add::after{content:none}.cat.add{transform:none;box-shadow:none}
+.cat .n{text-transform:uppercase;letter-spacing:.6px;font-size:.78rem;font-weight:800}
+.hero{grid-column:1/-1;min-height:150px}.hero .c{font-size:4.2rem}
+.hero::before{content:'EL MÁS TOCADO 🔥';position:absolute;top:12px;right:12px;font-size:.62rem;font-weight:800;letter-spacing:1px;background:#140f26;color:#fff;padding:5px 9px;border-radius:999px;z-index:1}
+.plus{box-shadow:0 4px 0 rgba(0,0,0,.45)}.plus:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.45)}
+.fp{position:fixed;z-index:30;font-family:"Bowlby One","Arial Black",sans-serif;font-size:1.7rem;color:#fff;text-shadow:0 3px 0 #140f26;pointer-events:none;animation:up .8s ease-out forwards}
+@keyframes up{to{transform:translateY(-74px) scale(1.35);opacity:0}}
+.nav{left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));padding:6px;border-radius:28px;background:rgba(21,15,40,.85);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.12);max-width:536px;margin:0 auto;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.nav button{border-radius:22px}.nav button.on{background:linear-gradient(120deg,var(--c1),var(--c5));color:#fff}.nav button.on span{animation:pop .5s cubic-bezier(.2,1.6,.4,1)}
+.poster{border:0;border-radius:28px;padding:22px;text-align:left;color:#fff;font:inherit;background:linear-gradient(135deg,var(--c1),var(--c5) 55%,var(--c4));box-shadow:0 8px 0 rgba(0,0,0,.3);cursor:pointer}
+.poster small{letter-spacing:5px;font-weight:800;font-size:.8rem}
+.poster b{display:block;font-family:"Bowlby One","Arial Black",sans-serif;font-weight:400;font-size:5.2rem;line-height:1;text-shadow:0 5px 0 rgba(0,0,0,.2)}
+.pg{height:9px;background:rgba(255,255,255,.3);border-radius:5px;margin:12px 0}.pg i{display:block;height:100%;background:#fff;border-radius:5px}
+.poster span{font-weight:600;font-size:.9rem}.poster.lk{background:linear-gradient(135deg,#3b1d4e,#1d2b5a)}
+.eps{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ep{position:relative;overflow:hidden;border:0;border-radius:20px;padding:14px;min-height:132px;text-align:left;color:#140f26;font:inherit;cursor:pointer;display:flex;flex-direction:column;justify-content:flex-end;gap:3px;box-shadow:0 6px 0 rgba(0,0,0,.32)}
+.ep .n{position:absolute;top:-4px;right:8px;font:normal 4.8rem/1 "Bowlby One","Arial Black",sans-serif;opacity:.25}
+.ep b{font-family:"Bowlby One","Arial Black",sans-serif;font-weight:400;font-size:1.15rem;text-transform:capitalize}.ep span{font-size:.78rem;font-weight:700}
+.ep.lk{background:var(--card);color:var(--ink);border:1px dashed #4a4170;box-shadow:none}.ep.lk span{color:var(--mut)}
+.ep.off{background:var(--card);color:var(--mut);cursor:default;box-shadow:none}
+#w::before{content:"";position:absolute;inset:0;background:radial-gradient(transparent 55%,rgba(0,0,0,.5));pointer-events:none}
+.sl{position:relative}.sl>.gh{position:absolute;right:-40px;top:22%;font-size:19rem;opacity:.13;transform:rotate(-12deg);pointer-events:none;animation:none}
+.ttl{font-family:"Bowlby One","Arial Black",sans-serif;font-size:min(17vw,5.4rem);line-height:.95;letter-spacing:-1px;text-shadow:0 6px 0 rgba(0,0,0,.25)}
+.sl.alt{align-items:flex-end;text-align:right}.sl.alt .chip{transform:rotate(3deg)}
+.sl.alt .big{background:none;-webkit-text-stroke:3px var(--a);color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 22px var(--a))}
+.sl.alt p{margin-left:auto}
+.cds{flex-wrap:wrap;overflow:visible}
+.poster .bigcd{font-family:"Bowlby One","Arial Black",sans-serif;font-weight:400;font-size:1.7rem;color:#fff!important;display:inline-block;margin-top:6px}
+.tst div{flex-wrap:wrap}
+.ep.cur{border:2px solid var(--c2)}.ep.cur::before{content:'EN EMISIÓN';position:absolute;top:10px;left:12px;font-size:.6rem;font-weight:800;letter-spacing:1px;background:var(--c2);color:#140f26;padding:4px 8px;border-radius:999px}
+.sec{display:flex;justify-content:space-between;align-items:baseline;margin:14px 2px 0}
+.sec b{font-family:"Bowlby One","Arial Black",sans-serif;font-weight:400;font-size:1.1rem}.sec span{color:var(--mut);font-size:.8rem;font-weight:600}
+.ep.wide{grid-column:1/-1;min-height:150px}.ep.wide .cd{font-family:"Bowlby One","Arial Black",sans-serif;font-weight:400;font-size:1.5rem;color:var(--c2)}
+.ep.wide b{font-size:1.6rem}
+.nx{margin-top:18px;border-radius:24px;padding:18px 20px;background:repeating-linear-gradient(135deg,#1b1630 0 14px,#211a3b 14px 28px);border:1px dashed var(--c4)}
+.nx small{letter-spacing:4px;font-weight:800;font-size:.72rem;color:var(--c4)}
+.nx b{display:block;font-family:"Bowlby One","Arial Black",sans-serif;font-weight:400;font-size:3.8rem;line-height:1.05;background:linear-gradient(90deg,var(--c4),var(--c5),var(--c1));-webkit-background-clip:text;background-clip:text;color:transparent}
+.nx span{color:var(--mut);font-weight:600;font-size:.9rem}
+.emp{margin-top:10px;border:2px dashed #4a4170;border-radius:22px;padding:22px 18px;text-align:center;color:var(--mut)}
+.emp div{font-size:2.4rem}.emp b{display:block;font-family:"Bowlby One","Arial Black",sans-serif;font-weight:400;color:var(--ink);font-size:1.3rem;margin:4px 0}.emp span{font-weight:600;font-size:.9rem}
 </style>
 <body>
 <div class="top"><h1>Vivido <span id="yr"></span></h1><button class="ed" id="ed" aria-label="Editar contadores">✏️</button></div>
@@ -141,30 +192,42 @@ function cnt(k,m){return m<0?k.base+logs(k,-1).length:logs(k,m).length}
 function total(m){return S.cats.reduce(function(s,k){return s+cnt(k,m)},0)}
 function esc(s){var d=document.createElement('div');d.textContent=s;return d.innerHTML}
 function peak(a){var m=0,ix=-1;a.forEach(function(v,i){if(v>m){m=v;ix=i}});return ix}
-function render(){var g=document.getElementById('g');g.innerHTML='';
-S.cats.forEach(function(k,i){var d=document.createElement('div');d.className='cat';d.style.background=k.col;
+function render(){var g=document.getElementById('g');g.innerHTML='';var mx=-1,mc=0;S.cats.forEach(function(k,i){var c=cnt(k,-1);if(c>mc){mc=c;mx=i}});
+S.cats.forEach(function(k,i){var d=document.createElement('div');d.className='cat'+(i===mx?' hero':'');d.style.background=k.col;d.setAttribute('data-e',k.e);d.style.setProperty('--r',((i%2?1:-1)*(0.5+(i%3)*0.3))+'deg');
 d.innerHTML='<div class="e">'+k.e+'</div><div class="n"></div><div class="c">'+cnt(k,-1)+' <small>🕐</small></div><div class="btns"><button class="minus" aria-label="Restar">−</button><button class="plus" aria-label="Sumar">+</button></div>';
 d.querySelector('.n').textContent=k.n;d.querySelector('.c').onclick=function(){openHist(k)};
-d.querySelector('.plus').onclick=function(){k.log.push(Date.now());save();render();try{navigator.vibrate&&navigator.vibrate(12)}catch(e){}};
+d.querySelector('.plus').onclick=function(){floatPlus(this);k.log.push(Date.now());save();render();try{navigator.vibrate&&navigator.vibrate(12)}catch(e){}};
 d.querySelector('.minus').onclick=function(){if(k.log.length)k.log.pop();else if(k.base>0)k.base--;save();render()};
 if(ed){var bt=d.querySelector('.btns'),x=document.createElement('button');x.className='dl';x.textContent='🗑 Eliminar';var arm=false;x.onclick=function(){if(!arm){arm=true;x.textContent='¿Seguro? Toca otra vez';x.style.background='#d62839';setTimeout(function(){arm=false;x.textContent='🗑 Eliminar';x.style.background=''},3000)}else{S.cats=S.cats.filter(function(c){return c!==k});save();render()}};bt.replaceWith(x)}
 g.appendChild(d)});
-var a=document.createElement('button');a.className='cat add';a.innerHTML='<b>+</b>Crear el tuyo';a.onclick=function(){document.getElementById('sh').classList.add('on')};g.appendChild(a);var bk=document.createElement('button');bk.className='bkl';bk.textContent='💾 Copia de seguridad';bk.onclick=openBk;g.appendChild(bk)}
+var a=document.createElement('button');a.className='cat add';a.innerHTML='<b>+</b>Crear el tuyo';a.onclick=function(){document.getElementById('sh').classList.add('on')};g.appendChild(a);var bk=document.createElement('button');bk.className='bkl';bk.textContent='💾 Copia de seguridad';bk.onclick=openBk;g.appendChild(bk);if(document.getElementById('g').style.display!=='none')document.getElementById('sb').textContent=greet()}
 function unl(m){return Date.now()>=(m<0?new Date(Y+1,0,1):new Date(Y,m+1,1)).getTime()}
 function cdh(t){return'Estreno en <span class="cd" data-end="'+t+'"></span>'}
-function renderRc(){var r=document.getElementById('rc');r.innerHTML='';var now=new Date().getMonth();
-var y=document.createElement('button'),yu=unl(-1);y.className='mo yr'+(yu?'':' lk');
-y.innerHTML=yu?'<b>Temporada '+Y+'</b><span>Final de temporada: tu año con horas, días y meses locos</span>':'<b>Temporada '+Y+' 🔒</b><span>'+cdh(new Date(Y+1,0,1).getTime())+' · toca para ver el tráiler</span>';
+function sec(r,h,t){var d=document.createElement('div');d.className='sec';d.innerHTML='<b>'+h+'</b><span>'+t+'</span>';r.appendChild(d)}
+function grid(r,a){var g=document.createElement('div');g.className='eps';a.forEach(function(b){g.appendChild(b)});r.appendChild(g)}
+function epEl(m,k){var b=document.createElement('button'),ep=('0'+(m+1)).slice(-2),t=k==='past'?total(m):0;
+if(k==='cur'){b.className='ep lk cur wide';b.innerHTML='<i class="n">'+ep+'</i><b>'+MES[m]+'</b><span>Estreno en <span class="cd" data-end="'+new Date(Y,m+1,1).getTime()+'"></span> 🔒</span>';b.onclick=openDemo}
+else if(k==='fut'){b.className='ep lk';b.innerHTML='<i class="n">'+ep+'</i><b>'+MES[m]+'</b><span>Próximamente 🔒</span>';b.onclick=openDemo}
+else if(t){var top=S.cats.slice().sort(function(a,b){return cnt(b,m)-cnt(a,m)})[0];b.className='ep';b.style.background=COL[m%6];b.innerHTML='<i class="n">'+ep+'</i><b>'+MES[m]+'</b><span></span>';b.querySelector('span').textContent=top.e+' '+top.n+' · '+t+' toques';b.onclick=function(){openStory(m)}}
+else{b.className='ep off';b.innerHTML='<i class="n">'+ep+'</i><b>'+MES[m]+'</b><span>Sin rodar todavía</span>'}
+return b}
+function renderRc(){var r=document.getElementById('rc');r.innerHTML='';var nw=new Date(),now=nw.getMonth(),yu=unl(-1),doy=Math.min(365,Math.floor((nw-new Date(Y,0,1))/864e5)+1),a,m;
+var y=document.createElement('button');y.className='poster'+(yu?'':' lk');
+y.innerHTML='<small>TEMPORADA</small><b>'+Y+'</b><div class="pg"><i style="width:'+Math.round(doy/365*100)+'%"></i></div><span>'+(yu?'Final de temporada: tu año con horas, días y meses locos. Toca para verlo.':'Día '+doy+' de 365 · Se estrena en<br><span class="cd bigcd" data-end="'+new Date(Y+1,0,1).getTime()+'"></span> 🔒')+'</span>';
 y.onclick=function(){yu?openStory(-1):openDemo()};r.appendChild(y);
-for(var m=now;m>=0;m--){(function(m){var t=total(m),b=document.createElement('button');
-if(!unl(m)){b.className='mo lk';b.innerHTML='<b>Episodio de '+MES[m]+' 🔒</b><span>'+cdh(new Date(Y,m+1,1).getTime())+'</span>';b.onclick=openDemo}
-else if(t){b.className='mo';var top=S.cats.slice().sort(function(a,b){return cnt(b,m)-cnt(a,m)})[0];b.style.background=COL[m%6];b.innerHTML='<b>Episodio de '+MES[m]+'</b><span></span>';b.querySelector('span').textContent=t+' toques · Lo más: '+top.e+' '+top.n+' ('+cnt(top,m)+')';b.onclick=function(){openStory(m)}}
-else{b.className='mo off';b.innerHTML='<b>Episodio de '+MES[m]+'</b><span>Sin rodar todavía</span>'}r.appendChild(b)})(m)}tick()}
+sec(r,'En emisión','Se está rodando ahora mismo');grid(r,[epEl(now,'cur')]);
+if(now<11){sec(r,'Próximos episodios','Lo que queda de '+Y);a=[];for(m=now+1;m<12;m++)a.push(epEl(m,'fut'));grid(r,a)}
+var nx=document.createElement('div');nx.className='nx';nx.innerHTML='<small>PRÓXIMA TEMPORADA</small><b>'+(Y+1)+'</b><span>12 episodios por rodar. Todo empieza el 1 de enero.</span>';r.appendChild(nx);
+a=[];for(m=0;m<12;m++)a.push(epEl(m,'fut'));grid(r,a);
+a=[];for(m=0;m<now;m++)if(total(m)>0)a.push(epEl(m,'past'));sec(r,'Ya estrenados','Tus episodios de '+Y);if(a.length)grid(r,a);else{var em=document.createElement('div');em.className='emp';em.innerHTML='<div>🎬</div><b>Plató vacío</b><span>Todavía no se ha rodado nada. Apunta lo que vivas y cada episodio aparecerá aquí cuando acabe el mes.</span>';r.appendChild(em)}
+tick()}
+function greet(){var h=new Date().getHours(),g=h<6?'Madrugada intensa':h<13?'Buenos días':h<20?'Buenas tardes':'Buenas noches',td=0,t0=new Date().setHours(0,0,0,0);S.cats.forEach(function(k){k.log.forEach(function(t){if(t>=t0)td++})});return g+'. '+(td?'Hoy ya llevas '+td+(td===1?' toque.':' toques.'):'¿Qué has vivido hoy?')}
+function floatPlus(b){var q=b.getBoundingClientRect(),f=document.createElement('div');f.className='fp';f.textContent='+1';f.style.left=(q.left+q.width/2-16)+'px';f.style.top=(q.top-8)+'px';document.body.appendChild(f);setTimeout(function(){f.remove()},800)}
 function fmt(ms){if(ms<0)ms=0;var s=Math.floor(ms/1000),d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60);return d+'d '+('0'+h).slice(-2)+'h '+('0'+m).slice(-2)+'m '+('0'+s%60).slice(-2)+'s'}
 function setTop(){var m=new Date().getMonth(),e=function(i){return document.getElementById(i)};e('cm').textContent=MES[m];e('c1').setAttribute('data-end',new Date(Y,m+1,1).getTime());e('c1').dataset.done='';e('cy').textContent=Y;e('c2').setAttribute('data-end',new Date(Y+1,0,1).getTime());e('c2').dataset.done=''}
 function tick(){var n=Date.now();[].forEach.call(document.querySelectorAll('.cd'),function(e){var t=+e.getAttribute('data-end');if(t<=n){if(!e.dataset.done){e.dataset.done='1';e.textContent='¡Estreno!';setTop();if(document.getElementById('rc').style.display==='flex')renderRc()}}else e.textContent=fmt(t-n)})}
 setInterval(tick,1000);
-function tab(n){document.getElementById('g').style.display=n==1?'grid':'none';document.getElementById('rc').style.display=n==2?'flex':'none';document.getElementById('gp').style.display=n==3?'flex':'none';document.getElementById('ed').style.visibility=n==1?'visible':'hidden';document.getElementById('t1').className=n==1?'on':'';document.getElementById('t2').className=n==2?'on':'';document.getElementById('t3').className=n==3?'on':'';document.getElementById('sb').textContent=n==1?'Apunta lo que haces. Cada mes se estrena un episodio.':(n==2?'Tu temporada, episodio a episodio.':'Compara tu temporada con tus amigos.');if(n==2)renderRc()}
+function tab(n){document.getElementById('g').style.display=n==1?'grid':'none';document.getElementById('rc').style.display=n==2?'flex':'none';document.getElementById('gp').style.display=n==3?'flex':'none';document.getElementById('ed').style.visibility=n==1?'visible':'hidden';document.getElementById('t1').className=n==1?'on':'';document.getElementById('t2').className=n==2?'on':'';document.getElementById('t3').className=n==3?'on':'';document.getElementById('sb').textContent=n==1?greet():(n==2?'Tu temporada, episodio a episodio.':'Compara tu temporada con tus amigos.');if(n==2)renderRc()}
 document.getElementById('t1').onclick=function(){tab(1)};document.getElementById('t2').onclick=function(){tab(2)};document.getElementById('t3').onclick=function(){tab(3)};
 document.getElementById('ed').onclick=function(){ed=!ed;this.textContent=ed?'✔️':'✏️';render()};
 var em=document.getElementById('emo');
@@ -205,17 +268,17 @@ function closeW(){document.getElementById('w').classList.remove('on');if(S0){S=S
 function openStory(m){var a=S.cats.filter(function(k){return cnt(k,m)>0}).sort(function(x,y){return cnt(y,m)-cnt(x,m)}),tot=total(m);sl=[];ix=0;
 if(demo)sl.push({bg:COL[0],h:'<div class="chip">Tráiler</div><div class="em">🎬</div><h2>Esto es solo un tráiler</h2><p>Estos datos son de ejemplo, no son tuyos. Te enseñamos un pequeño spoiler de cómo será tu temporada.</p>'});
 if(!a.length){sl.push({bg:COL[3],h:'<div class="em">👀</div><h2>Aún no hay episodio</h2><p>Toca los contadores y vuelve.</p>'})}else{
-sl.push({bg:COL[4],h:'<div class="chip">'+(m<0?'Temporada '+Y:'Estreno')+'</div><div class="em">✨</div><h2>'+(m<0?'Temporada '+Y:'Episodio de '+esc(MES[m]))+'</h2><p>'+tot+' cosas apuntadas. Empieza el '+(m<0?'final de temporada':'episodio')+'.</p>'});
-a.forEach(function(k,i){var c=cnt(k,m),f=facts(k,m);sl.push({bg:k.col,h:'<div class="chip">'+(i===0?'Protagonista':i===1?'Co-protagonista':'Reparto')+'</div><div class="em">'+k.e+'</div><div class="big">'+c+'</div><h2>'+esc(k.n)+'</h2><p>'+esc(m<0&&(k.id==='beso'||k.id==='d3'||k.id==='peli')?lineFor(k,c):k.l.replace('{n}',c))+'</p>'+(f?'<p class="f">'+f+'</p>':'')})});
+sl.push({bg:COL[4],h:'<div class="chip">'+(m<0?'Temporada '+Y:'Estreno')+'</div><div class="ttl">'+(m<0?'TEMPORADA<br>'+Y:'EPISODIO<br>'+esc(MES[m]).toUpperCase())+'</div><p>'+tot+' cosas apuntadas. Empieza el '+(m<0?'final de temporada':'episodio')+'.</p>'});
+a.forEach(function(k,i){var c=cnt(k,m),f=facts(k,m);sl.push({bg:k.col,h:'<div class="chip">'+(i===0?'Protagonista':i===1?'Co-protagonista':'Reparto')+'</div><div class="gh">'+k.e+'</div><div class="em">'+k.e+'</div><div class="big">'+c+'</div><h2>'+esc(k.n)+'</h2><p>'+esc(m<0&&(k.id==='beso'||k.id==='d3'||k.id==='peli')?lineFor(k,c):k.l.replace('{n}',c))+'</p>'+(f?'<p class="f">'+f+'</p>':'')})});
 if(m<0){S.cats.filter(function(k){return(k.id==='beso'||k.id==='d3'||k.id==='peli')&&cnt(k,-1)===0}).forEach(function(k){sl.push({bg:k.col,h:'<div class="chip">'+esc(k.n)+'</div><div class="em">'+(k.id==='beso'?'🧘':k.id==='peli'?'🌳':'😇')+'</div><div class="big">0</div><h2>'+esc(k.n)+'</h2><p>'+esc(lineFor(k,0))+'</p>'})})}
 if(m<0){var ms=[];for(var i=0;i<12;i++)ms.push(total(i));var pm=peak(ms);if(pm>=0)sl.push({bg:COL[5],h:'<div class="chip">Plot twist</div><div class="em">🔥</div><h2>El episodio más loco</h2><div class="big" style="font-size:min(16vw,4.5rem);text-transform:capitalize">'+MES[pm]+'</div><p>'+ms[pm]+' toques en un solo mes.</p>'})}
-sl.push({bg:COL[1],share:{m:m,a:a},h:'<div class="chip">'+(m<0?'Final de temporada':'Créditos')+'</div><h2>Tu reparto '+(m<0?'del año':'de '+esc(MES[m]))+'</h2><div class="rk">'+a.slice(0,3).map(function(k,i){return'<div><span>'+(i+1)+'. '+k.e+' '+esc(k.n)+'</span><span>'+cnt(k,m)+'</span></div>'}).join('')+'</div><button class="sh" id="shr">'+(demo?'Empezar mi temporada':'Compartir imagen 📸')+'</button><div class="tag" id="tg"></div>'})}
+sl.push({bg:COL[1],share:{m:m,a:a},h:'<div class="chip">'+(m<0?'Final de temporada':'Créditos')+'</div><h2>Tu reparto '+(m<0?'del año':'de '+esc(MES[m]))+'</h2><div class="rk">'+a.slice(0,3).map(function(k,i){return'<div><span>'+['🥇','🥈','🥉'][i]+' '+k.e+' '+esc(k.n)+'</span><span>'+cnt(k,m)+'</span></div>'}).join('')+'</div><button class="sh" id="shr">'+(demo?'Empezar mi temporada':'Compartir imagen 📸')+'</button><div class="tag" id="tg"></div>'})}
 if(demo){var f2=sl.filter(function(s){return s.h.indexOf('Clases saltadas')>-1&&s.h.indexOf('class="big"')>-1})[0]||sl[3];sl=[sl[0],sl[2],f2,{bg:COL[1],share:{m:-1,a:[]},h:'<div class="chip">Próximamente</div><div class="em">🔒</div><h2>Y esto es solo el principio</h2><p>Tu episodio más loco, tu reparto completo y tu final de temporada se estrenan cuando acabe el periodo.</p><button class="sh" id="shr">Empezar mi temporada</button>'}]}
 document.getElementById('w').classList.add('on');show()}
 function show(){var s=sl[ix],w=document.getElementById('w');
 w.style.background='radial-gradient(120% 65% at 90% 0%,'+s.bg+' 0%,transparent 62%),radial-gradient(100% 60% at 0% 100%,'+COL[(COL.indexOf(s.bg)+8)%6]+'bb 0%,transparent 65%),#0e0b1a';w.style.setProperty('--a',s.bg);
 document.getElementById('pr').innerHTML=sl.map(function(_,i){return'<i class="'+(i<=ix?'d':'')+'"></i>'}).join('');
-document.getElementById('sl').innerHTML=s.h;document.getElementById('dm').style.display=demo?'block':'none';
+document.getElementById('sl').className='sl'+(ix%2?' alt':'');document.getElementById('sl').innerHTML=s.h;document.getElementById('dm').style.display=demo?'block':'none';
 if(s.share){document.getElementById('shr').onclick=function(ev){ev.stopPropagation();if(demo){closeW();return}var m=s.share.m;shareImg(s.share);return;var t='Mi Vivido '+(m<0?Y:MES[m]+' '+Y)+'\n'+s.share.a.slice(0,5).map(function(k){return k.e+' '+k.n+': '+cnt(k,m)}).join('\n');var tg=document.getElementById('tg');
 if(navigator.share){navigator.share({text:t}).catch(function(){})}else{try{navigator.clipboard.writeText(t).then(function(){tg.textContent='Copiado. Pégalo donde quieras.'})}catch(e){tg.textContent='No se pudo copiar.'}}}}}
 document.getElementById('wx').onclick=function(e){e.stopPropagation();closeW()};
