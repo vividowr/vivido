@@ -194,7 +194,7 @@ a.forEach(function(k,i){var Y2=640+i*225;rr(x,70,Y2,940,195,40);x.fillStyle='rgb
 x.font='100px '+F;x.fillStyle='#fff';x.fillText(k.e,110,Y2+127);
 x.font='800 54px '+F;var n=k.n;while(x.measureText(n).width>520&&n.length>3)n=n.slice(0,-2);if(n!==k.n)n+='…';x.fillText(n,250,Y2+118);
 x.font='900 96px '+B;x.fillStyle=k.col;x.textAlign='right';x.fillText(String(cnt(k,m)),970,Y2+130);x.textAlign='left'});
-x.fillStyle='#fff';x.font='800 52px '+F;x.fillText('✨ Vivido',90,1830);x.fillStyle='rgba(255,255,255,.7)';x.font='600 40px '+F;x.fillText('¿Y el tuyo?',90,1885);
+x.fillStyle='#fff';x.font='800 52px '+F;x.fillText('✨ Vivido',90,1800);x.fillStyle='rgba(255,255,255,.7)';x.font='600 40px '+F;x.fillText('¿Y el tuyo?',90,1852);x.fillStyle='#ffd23f';x.font='800 42px '+F;x.fillText('vividowr.github.io/vivido',90,1902);
 var u=c.toDataURL('image/png');
 try{c.toBlob(function(b){var f=b&&new File([b],'mi-vivido.png',{type:'image/png'});if(f&&navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f]}).catch(function(e){if(!e||e.name!=='AbortError')showOv(u)})}else showOv(u)},'image/png')}catch(e){showOv(u)}}
 var S0=null,demo=false;
