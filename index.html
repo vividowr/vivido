@@ -110,6 +110,7 @@ h1 span{color:var(--c2)}
 .hl{max-height:32vh;overflow:auto;display:flex;flex-direction:column;gap:6px}
 .hl div{display:flex;justify-content:space-between;align-items:center;background:var(--bg);padding:8px 12px;border-radius:12px}
 .hl button{border:0;background:#3a3260;color:#fff;border-radius:10px;height:34px;padding:0 12px}
+.dm{position:absolute;top:calc(34px + env(safe-area-inset-top,0px));left:22px;display:none;font-size:.75rem;font-weight:800;letter-spacing:.5px;text-transform:uppercase;background:rgba(255,255,255,.18);padding:5px 10px;border-radius:999px;z-index:2}
 </style>
 <body>
 <div class="top"><h1>Vivido <span id="yr"></span></h1><button class="ed" id="ed" aria-label="Editar contadores">✏️</button></div>
@@ -122,7 +123,7 @@ h1 span{color:var(--c2)}
 <div class="sheet" id="sh"><div class="panel"><b style="font-size:1.2rem">Nuevo contador</b><input id="nn" placeholder="Ej: Veces que llego tarde" maxlength="28"><div class="emo" id="emo"></div><button class="ok" id="ok">Crear contador</button></div></div>
 <div class="sheet" id="hs"><div class="panel"><b id="ht" style="font-size:1.2rem"></b><div class="mt">¿Se te olvidó apuntar algo? Elige cuándo fue.</div><input type="datetime-local" id="hd"><button class="ok" id="ha">Añadir toque a esa hora</button><div class="mt">Últimos toques</div><div id="hl" class="hl"></div></div></div>
 <div class="sheet" id="bs"><div class="panel"><b style="font-size:1.2rem">Copia de seguridad</b><div class="mt">Copia este texto y guárdalo (en notas o en un chat contigo). Para recuperar tu año en otro móvil, pégalo aquí y restaura.</div><textarea id="bt" rows="5"></textarea><button class="ok" id="bc">Copiar mis datos</button><button class="ok" id="br" style="background:var(--c2)">Restaurar desde el texto</button><div id="bm" class="mt"></div></div></div>
-<div id="w"><div class="prog" id="pr"></div><button class="x" id="wx" aria-label="Cerrar">✕</button><div class="sl" id="sl"></div></div>
+<div id="w"><div class="prog" id="pr"></div><div class="dm" id="dm">Tráiler · datos de ejemplo</div><button class="x" id="wx" aria-label="Cerrar">✕</button><div class="sl" id="sl"></div></div>
 <script>
 var Y=new Date().getFullYear(),COL=['#ff3d81','#ffd23f','#3ddc97','#4cc9f0','#a259ff','#ff7a30'];
 var MES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
@@ -202,18 +203,19 @@ c.forEach(function(x,j){var L=[];for(var i=0;i<x[2];i++)L.push(new Date(Y,(i*5+j
 function openDemo(){S0=S;S=mkDemo();demo=true;openStory(-1)}
 function closeW(){document.getElementById('w').classList.remove('on');if(S0){S=S0;S0=null;demo=false;render()}}
 function openStory(m){var a=S.cats.filter(function(k){return cnt(k,m)>0}).sort(function(x,y){return cnt(y,m)-cnt(x,m)}),tot=total(m);sl=[];ix=0;
-if(demo)sl.push({bg:COL[0],h:'<div class="chip">Tráiler</div><div class="em">🎬</div><h2>Tu temporada, en tráiler</h2><p>Son datos inventados. Apunta lo tuyo y cada episodio se estrena cuando acabe el mes.</p>'});
+if(demo)sl.push({bg:COL[0],h:'<div class="chip">Tráiler</div><div class="em">🎬</div><h2>Esto es solo un tráiler</h2><p>Estos datos son de ejemplo, no son tuyos. Te enseñamos un pequeño spoiler de cómo será tu temporada.</p>'});
 if(!a.length){sl.push({bg:COL[3],h:'<div class="em">👀</div><h2>Aún no hay episodio</h2><p>Toca los contadores y vuelve.</p>'})}else{
 sl.push({bg:COL[4],h:'<div class="chip">'+(m<0?'Temporada '+Y:'Estreno')+'</div><div class="em">✨</div><h2>'+(m<0?'Temporada '+Y:'Episodio de '+esc(MES[m]))+'</h2><p>'+tot+' cosas apuntadas. Empieza el '+(m<0?'final de temporada':'episodio')+'.</p>'});
 a.forEach(function(k,i){var c=cnt(k,m),f=facts(k,m);sl.push({bg:k.col,h:'<div class="chip">'+(i===0?'Protagonista':i===1?'Co-protagonista':'Reparto')+'</div><div class="em">'+k.e+'</div><div class="big">'+c+'</div><h2>'+esc(k.n)+'</h2><p>'+esc(m<0&&(k.id==='beso'||k.id==='d3'||k.id==='peli')?lineFor(k,c):k.l.replace('{n}',c))+'</p>'+(f?'<p class="f">'+f+'</p>':'')})});
 if(m<0){S.cats.filter(function(k){return(k.id==='beso'||k.id==='d3'||k.id==='peli')&&cnt(k,-1)===0}).forEach(function(k){sl.push({bg:k.col,h:'<div class="chip">'+esc(k.n)+'</div><div class="em">'+(k.id==='beso'?'🧘':k.id==='peli'?'🌳':'😇')+'</div><div class="big">0</div><h2>'+esc(k.n)+'</h2><p>'+esc(lineFor(k,0))+'</p>'})})}
 if(m<0){var ms=[];for(var i=0;i<12;i++)ms.push(total(i));var pm=peak(ms);if(pm>=0)sl.push({bg:COL[5],h:'<div class="chip">Plot twist</div><div class="em">🔥</div><h2>El episodio más loco</h2><div class="big" style="font-size:min(16vw,4.5rem);text-transform:capitalize">'+MES[pm]+'</div><p>'+ms[pm]+' toques en un solo mes.</p>'})}
 sl.push({bg:COL[1],share:{m:m,a:a},h:'<div class="chip">'+(m<0?'Final de temporada':'Créditos')+'</div><h2>Tu reparto '+(m<0?'del año':'de '+esc(MES[m]))+'</h2><div class="rk">'+a.slice(0,3).map(function(k,i){return'<div><span>'+(i+1)+'. '+k.e+' '+esc(k.n)+'</span><span>'+cnt(k,m)+'</span></div>'}).join('')+'</div><button class="sh" id="shr">'+(demo?'Empezar mi temporada':'Compartir imagen 📸')+'</button><div class="tag" id="tg"></div>'})}
+if(demo){var f2=sl.filter(function(s){return s.h.indexOf('Clases saltadas')>-1&&s.h.indexOf('class="big"')>-1})[0]||sl[3];sl=[sl[0],sl[2],f2,{bg:COL[1],share:{m:-1,a:[]},h:'<div class="chip">Próximamente</div><div class="em">🔒</div><h2>Y esto es solo el principio</h2><p>Tu episodio más loco, tu reparto completo y tu final de temporada se estrenan cuando acabe el periodo.</p><button class="sh" id="shr">Empezar mi temporada</button>'}]}
 document.getElementById('w').classList.add('on');show()}
 function show(){var s=sl[ix],w=document.getElementById('w');
 w.style.background='radial-gradient(120% 65% at 90% 0%,'+s.bg+' 0%,transparent 62%),radial-gradient(100% 60% at 0% 100%,'+COL[(COL.indexOf(s.bg)+8)%6]+'bb 0%,transparent 65%),#0e0b1a';w.style.setProperty('--a',s.bg);
 document.getElementById('pr').innerHTML=sl.map(function(_,i){return'<i class="'+(i<=ix?'d':'')+'"></i>'}).join('');
-document.getElementById('sl').innerHTML=s.h;
+document.getElementById('sl').innerHTML=s.h;document.getElementById('dm').style.display=demo?'block':'none';
 if(s.share){document.getElementById('shr').onclick=function(ev){ev.stopPropagation();if(demo){closeW();return}var m=s.share.m;shareImg(s.share);return;var t='Mi Vivido '+(m<0?Y:MES[m]+' '+Y)+'\n'+s.share.a.slice(0,5).map(function(k){return k.e+' '+k.n+': '+cnt(k,m)}).join('\n');var tg=document.getElementById('tg');
 if(navigator.share){navigator.share({text:t}).catch(function(){})}else{try{navigator.clipboard.writeText(t).then(function(){tg.textContent='Copiado. Pégalo donde quieras.'})}catch(e){tg.textContent='No se pudo copiar.'}}}}}
 document.getElementById('wx').onclick=function(e){e.stopPropagation();closeW()};
