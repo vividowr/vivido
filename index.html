@@ -162,6 +162,7 @@ h1 span{display:inline-block;transform:rotate(-5deg);background:var(--c2);color:
 .nx span{color:var(--mut);font-weight:600;font-size:.9rem}
 .emp{margin-top:10px;border:2px dashed #4a4170;border-radius:22px;padding:22px 18px;text-align:center;color:var(--mut)}
 .emp div{font-size:2.4rem}.emp b{display:block;font-family:"Bowlby One","Arial Black",sans-serif;font-weight:400;color:var(--ink);font-size:1.3rem;margin:4px 0}.emp span{font-weight:600;font-size:.9rem}
+.poster.prev{background:linear-gradient(135deg,var(--c2),var(--c1));color:#140f26}.poster.prev b{text-shadow:0 5px 0 rgba(255,255,255,.35)}
 </style>
 <body>
 <div class="top"><h1>Vivido <span id="yr"></span></h1><button class="ed" id="ed" aria-label="Editar contadores">✏️</button></div>
@@ -176,7 +177,7 @@ h1 span{display:inline-block;transform:rotate(-5deg);background:var(--c2);color:
 <div class="sheet" id="bs"><div class="panel"><b style="font-size:1.2rem">Copia de seguridad</b><div class="mt">Copia este texto y guárdalo (en notas o en un chat contigo). Para recuperar tu año en otro móvil, pégalo aquí y restaura.</div><textarea id="bt" rows="5"></textarea><button class="ok" id="bc">Copiar mis datos</button><button class="ok" id="br" style="background:var(--c2)">Restaurar desde el texto</button><div id="bm" class="mt"></div></div></div>
 <div id="w"><div class="prog" id="pr"></div><div class="dm" id="dm">Tráiler · datos de ejemplo</div><button class="x" id="wx" aria-label="Cerrar">✕</button><div class="sl" id="sl"></div></div>
 <script>
-var Y=new Date().getFullYear(),COL=['#ff3d81','#ffd23f','#3ddc97','#4cc9f0','#a259ff','#ff7a30'];
+var Y=new Date().getFullYear(),YR=Y,BY=2026,COL=['#ff3d81','#ffd23f','#3ddc97','#4cc9f0','#a259ff','#ff7a30'];
 var MES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
 var DIA=['domingos','lunes','martes','miércoles','jueves','viernes','sábados'];
 var EMO=['🚿','🍔','🍺','🏃','🎉','☕','📚','🎧','😴','🍕','🎮','💸'];
@@ -188,7 +189,7 @@ function load(){try{var r=localStorage.getItem('wrapped_v2');if(r){S=JSON.parse(
 if(!S.cats||!S.cats.length){S.cats=DEF.map(function(d,i){return{id:'d'+i,e:d.e,n:d.n,l:d.l,col:COL[i%6],base:0,log:[]}})}}
 function inY(t){return new Date(t).getFullYear()===Y}
 function logs(k,m){return k.log.filter(function(t){var d=new Date(t);return d.getFullYear()===Y&&(m<0||d.getMonth()===m)})}
-function cnt(k,m){return m<0?k.base+logs(k,-1).length:logs(k,m).length}
+function cnt(k,m){return m<0?(Y===BY?k.base:0)+logs(k,-1).length:logs(k,m).length}
 function total(m){return S.cats.reduce(function(s,k){return s+cnt(k,m)},0)}
 function esc(s){var d=document.createElement('div');d.textContent=s;return d.innerHTML}
 function peak(a){var m=0,ix=-1;a.forEach(function(v,i){if(v>m){m=v;ix=i}});return ix}
@@ -205,13 +206,17 @@ function unl(m){return Date.now()>=(m<0?new Date(Y+1,0,1):new Date(Y,m+1,1)).get
 function cdh(t){return'Estreno en <span class="cd" data-end="'+t+'"></span>'}
 function sec(r,h,t){var d=document.createElement('div');d.className='sec';d.innerHTML='<b>'+h+'</b><span>'+t+'</span>';r.appendChild(d)}
 function grid(r,a){var g=document.createElement('div');g.className='eps';a.forEach(function(b){g.appendChild(b)});r.appendChild(g)}
-function epEl(m,k){var b=document.createElement('button'),ep=('0'+(m+1)).slice(-2),t=k==='past'?total(m):0;
+function withY(y,f){var o=Y;Y=y;try{return f()}finally{Y=o}}
+function yrsData(){var o={};S.cats.forEach(function(k){if(k.base>0)o[BY]=1;k.log.forEach(function(t){o[new Date(t).getFullYear()]=1})});return Object.keys(o).map(Number).sort(function(a,b){return b-a})}
+function seasonEl(yr){var b=document.createElement('button');b.className='ep wide';b.style.background='linear-gradient(135deg,'+COL[1]+','+COL[0]+')';b.innerHTML='<i class="n">'+String(yr).slice(2)+'</i><b>Temporada '+yr+'</b><span>Final de temporada · toca para verlo</span>';b.onclick=function(){openStory(-1,yr)};return b}
+function epEl(m,k,yr){var b=document.createElement('button'),ep=('0'+(m+1)).slice(-2),yy=yr||Y,t=k==='past'?withY(yy,function(){return total(m)}):0;
 if(k==='cur'){b.className='ep lk cur wide';b.innerHTML='<i class="n">'+ep+'</i><b>'+MES[m]+'</b><span>Estreno en <span class="cd" data-end="'+new Date(Y,m+1,1).getTime()+'"></span> 🔒</span>';b.onclick=openDemo}
 else if(k==='fut'){b.className='ep lk';b.innerHTML='<i class="n">'+ep+'</i><b>'+MES[m]+'</b><span>Próximamente 🔒</span>';b.onclick=openDemo}
-else if(t){var top=S.cats.slice().sort(function(a,b){return cnt(b,m)-cnt(a,m)})[0];b.className='ep';b.style.background=COL[m%6];b.innerHTML='<i class="n">'+ep+'</i><b>'+MES[m]+'</b><span></span>';b.querySelector('span').textContent=top.e+' '+top.n+' · '+t+' toques';b.onclick=function(){openStory(m)}}
+else if(t){var top=withY(yy,function(){return S.cats.slice().sort(function(a,b){return cnt(b,m)-cnt(a,m)})[0]});b.className='ep';b.style.background=COL[m%6];b.innerHTML='<i class="n">'+ep+'</i><b>'+MES[m]+'</b><span></span>';b.querySelector('span').textContent=top.e+' '+top.n+' · '+t+' toques'+(yy!==Y?' · '+yy:'');b.onclick=function(){openStory(m,yy)}}
 else{b.className='ep off';b.innerHTML='<i class="n">'+ep+'</i><b>'+MES[m]+'</b><span>Sin rodar todavía</span>'}
 return b}
-function renderRc(){var r=document.getElementById('rc');r.innerHTML='';var nw=new Date(),now=nw.getMonth(),yu=unl(-1),doy=Math.min(365,Math.floor((nw-new Date(Y,0,1))/864e5)+1),a,m;
+function renderRc(){var r=document.getElementById('rc');r.innerHTML='';var nw=new Date(),now=nw.getMonth(),yu=unl(-1),doy=Math.min(365,Math.floor((nw-new Date(Y,0,1))/864e5)+1),a,m,py=Y-1,showPrev=(nw-new Date(Y,0,1))<30*864e5&&withY(py,function(){return total(-1)})>0;
+if(showPrev){var pv=document.createElement('button');pv.className='poster prev';pv.innerHTML='<small>YA DISPONIBLE</small><b>'+py+'</b><span>Tu final de temporada ya está listo. Toca para verlo.</span>';pv.onclick=function(){openStory(-1,py)};r.appendChild(pv)}
 var y=document.createElement('button');y.className='poster'+(yu?'':' lk');
 y.innerHTML='<small>TEMPORADA</small><b>'+Y+'</b><div class="pg"><i style="width:'+Math.round(doy/365*100)+'%"></i></div><span>'+(yu?'Final de temporada: tu año con horas, días y meses locos. Toca para verlo.':'Día '+doy+' de 365 · Se estrena en<br><span class="cd bigcd" data-end="'+new Date(Y+1,0,1).getTime()+'"></span> 🔒')+'</span>';
 y.onclick=function(){yu?openStory(-1):openDemo()};r.appendChild(y);
@@ -219,7 +224,11 @@ sec(r,'En emisión','Se está rodando ahora mismo');grid(r,[epEl(now,'cur')]);
 if(now<11){sec(r,'Próximos episodios','Lo que queda de '+Y);a=[];for(m=now+1;m<12;m++)a.push(epEl(m,'fut'));grid(r,a)}
 var nx=document.createElement('div');nx.className='nx';nx.innerHTML='<small>PRÓXIMA TEMPORADA</small><b>'+(Y+1)+'</b><span>12 episodios por rodar. Todo empieza el 1 de enero.</span>';r.appendChild(nx);
 a=[];for(m=0;m<12;m++)a.push(epEl(m,'fut'));grid(r,a);
-a=[];for(m=0;m<now;m++)if(total(m)>0)a.push(epEl(m,'past'));sec(r,'Ya estrenados','Tus episodios de '+Y);if(a.length)grid(r,a);else{var em=document.createElement('div');em.className='emp';em.innerHTML='<div>🎬</div><b>Plató vacío</b><span>Todavía no se ha rodado nada. Apunta lo que vivas y cada episodio aparecerá aquí cuando acabe el mes.</span>';r.appendChild(em)}
+sec(r,'Ya estrenados','Lo que ya se ha rodado');var any=false,cu=[];
+for(m=0;m<now;m++)if(total(m)>0)cu.push(epEl(m,'past'));
+if(cu.length){any=true;grid(r,cu)}
+yrsData().forEach(function(yr){if(yr>=Y)return;any=true;var it=[];if(!(showPrev&&yr===py))it.push(seasonEl(yr));for(var mm=0;mm<12;mm++){if(withY(yr,function(){return total(mm)})>0)it.push(epEl(mm,'past',yr))}sec(r,'Temporada '+yr,'Ya estrenada');if(it.length)grid(r,it)});
+if(!any){var em=document.createElement('div');em.className='emp';em.innerHTML='<div>🎬</div><b>Plató vacío</b><span>Todavía no se ha rodado nada. Apunta lo que vivas y cada episodio aparecerá aquí cuando acabe el mes.</span>';r.appendChild(em)}
 tick()}
 function greet(){var h=new Date().getHours(),g=h<6?'Madrugada intensa':h<13?'Buenos días':h<20?'Buenas tardes':'Buenas noches',td=0,t0=new Date().setHours(0,0,0,0);S.cats.forEach(function(k){k.log.forEach(function(t){if(t>=t0)td++})});return g+'. '+(td?'Hoy ya llevas '+td+(td===1?' toque.':' toques.'):'¿Qué has vivido hoy?')}
 function floatPlus(b){var q=b.getBoundingClientRect(),f=document.createElement('div');f.className='fp';f.textContent='+1';f.style.left=(q.left+q.width/2-16)+'px';f.style.top=(q.top-8)+'px';document.body.appendChild(f);setTimeout(function(){f.remove()},800)}
@@ -264,8 +273,8 @@ var S0=null,demo=false;
 function mkDemo(){var c=[['🚿','Duchas',212],['🍔','Hamburguesas',61],['🍺','Cervezas',87],['🏃','Clases saltadas',43,'d3'],['🎉','Fiestas',29],['💋','Besos',7,'beso'],['🍿','Pelis',34,'peli']],H=[8,21,22,14,23,22,20],o=[];
 c.forEach(function(x,j){var L=[];for(var i=0;i<x[2];i++)L.push(new Date(Y,(i*5+j)%12,1+(i*7+j)%27,H[j]+(i%3===0?1:0),(i*13)%60).getTime());o.push({id:x[3]||'x'+j,e:x[0],n:x[1],l:(DEF[j]||DEF[0]).l,col:COL[j%6],base:0,log:L})});return{cats:o}}
 function openDemo(){S0=S;S=mkDemo();demo=true;openStory(-1)}
-function closeW(){document.getElementById('w').classList.remove('on');if(S0){S=S0;S0=null;demo=false;render()}}
-function openStory(m){var a=S.cats.filter(function(k){return cnt(k,m)>0}).sort(function(x,y){return cnt(y,m)-cnt(x,m)}),tot=total(m);sl=[];ix=0;
+function closeW(){Y=YR;document.getElementById('w').classList.remove('on');if(S0){S=S0;S0=null;demo=false;render()}}
+function openStory(m,yr){if(yr)Y=yr;var a=S.cats.filter(function(k){return cnt(k,m)>0}).sort(function(x,y){return cnt(y,m)-cnt(x,m)}),tot=total(m);sl=[];ix=0;
 if(demo)sl.push({bg:COL[0],h:'<div class="chip">Tráiler</div><div class="em">🎬</div><h2>Esto es solo un tráiler</h2><p>Estos datos son de ejemplo, no son tuyos. Te enseñamos un pequeño spoiler de cómo será tu temporada.</p>'});
 if(!a.length){sl.push({bg:COL[3],h:'<div class="em">👀</div><h2>Aún no hay episodio</h2><p>Toca los contadores y vuelve.</p>'})}else{
 sl.push({bg:COL[4],h:'<div class="chip">'+(m<0?'Temporada '+Y:'Estreno')+'</div><div class="ttl">'+(m<0?'TEMPORADA<br>'+Y:'EPISODIO<br>'+esc(MES[m]).toUpperCase())+'</div><p>'+tot+' cosas apuntadas. Empieza el '+(m<0?'final de temporada':'episodio')+'.</p>'});
